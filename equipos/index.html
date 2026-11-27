@@ -67,6 +67,29 @@ body {
   gap: 6px;
 }
 
+.back-home-button {
+  position: absolute;
+  top: 16px;
+  left: max(22px, calc((100vw - 1120px)/2));
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 8px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 650;
+  transition: background .2s ease;
+}
+
+.back-home-button:hover {
+  background: rgba(255,255,255,.28);
+}
+
 .language-button {
   border: 1px solid rgba(255,255,255,.65);
   border-radius: 7px;
@@ -492,6 +515,12 @@ input:focus, select:focus {
 
   <!-- ENCABEZADO -->
   <header class="hero">
+	<a
+	  class="back-home-button"
+	  href="https://yachaytech-labe2e3.github.io/portal-catalogos-laboratorio/"
+	  aria-label="Regresar a la página principal">
+	  ← Página principal
+	</a>
 	<div class="language-switch">
   		<button id="lang-es" class="language-button active"
    			    type="button" aria-label="Ver en español" title="Español">
