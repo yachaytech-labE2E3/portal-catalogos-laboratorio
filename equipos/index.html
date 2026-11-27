@@ -1,0 +1,1205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de equipos</title>
+
+<style>
+:root {
+  --site-primary: #174A7E;
+  --site-on-primary: #FFFFFF;
+  --site-secondary: #E1EBF5;
+  --site-on-secondary: #174A7E;
+  --site-background: #F4F7FA;
+  --site-on-background: #172B3A;
+  --site-font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --site-font-heading: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--site-font-body);
+  background: var(--site-background);
+  color: var(--site-on-background);
+}
+
+.app {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+/* LOGO DE FONDO */
+.watermark {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .055;
+  z-index: 0;
+}
+
+.watermark img {
+  display: block;
+  width: min(980px, 92vw);
+  height: auto;
+}
+
+.hero, .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ENCABEZADO */
+/* SELECTOR DE IDIOMA */
+.language-switch {
+  position: absolute;
+  top: 16px;
+  right: max(22px, calc((100vw - 1120px)/2));
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+
+.language-button {
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 7px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  font-size: 1.15rem;
+  padding: 5px 8px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.language-button:hover,
+.language-button.active {
+  background: rgba(255,255,255,.3);
+  border-color: white;
+}
+.hero {
+  background: var(--site-primary);
+  color: var(--site-on-primary);
+  padding: clamp(28px, 6vw, 64px) max(22px, calc((100vw - 1120px)/2));
+  position: relative;
+  overflow: hidden;
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  right: -90px;
+  top: -180px;
+  pointer-events: none;
+}
+
+/* LOGO SUPERIOR */
+.brand-logo {
+  display: block;
+  width: min(430px, 100%);
+  height: auto;
+  margin: 0 0 24px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: .72rem;
+  font-weight: 750;
+  opacity: .78;
+}
+
+h1 {
+  font: 750 2.3rem/1.08 var(--site-font-heading);
+  max-width: 700px;
+  margin: 13px 0 12px;
+  letter-spacing: -.045em;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 660px;
+  color: rgba(255,255,255,.83);
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 10px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 650;
+  background: rgba(255,255,255,.12);
+  transition: background .2s ease;
+}
+
+.hero-button:hover {
+  background: rgba(255,255,255,.25);
+}
+
+.suggestion-section {
+  text-align: center;
+  padding: 35px 20px;
+  margin: 35px auto;
+  background: var(--site-secondary);
+  border-radius: 14px;
+}
+
+.suggestion-section h2 {
+  color: var(--site-on-secondary);
+  margin: 0 0 10px;
+}
+
+.suggestion-section p {
+  color: var(--site-on-secondary);
+  margin: 0 0 18px;
+}
+
+.suggestion-button {
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--site-primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.suggestion-button:hover {
+  opacity: .88;
+}
+.visitor-section {
+  text-align: center;
+  padding: 20px;
+  margin: 20px auto;
+  color: var(--site-on-background);
+  font-size: .9rem;
+}
+
+.visitor-section p {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+#visitor-counter {
+  display: flex;
+  justify-content: center;
+  font-weight: 700;
+}	
+  
+/* CONTENIDO */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 30px 22px 60px;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(190px, 260px);
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+.search-wrap { position: relative; }
+
+.demand-legend {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: -8px 0 20px;
+  padding: 11px 14px;
+  background: #FFF5F5;
+  border: 1px solid #F3D1D1;
+  border-radius: 10px;
+  color: #654040;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.demand-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #E53935;
+  flex: none;
+}
+
+.demand-legend strong {
+  color: #C62828;
+}
+	
+.search-wrap svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64766F;
+}
+
+input, select {
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #CBD8D1;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #172B27;
+  font: inherit;
+  padding: 0 14px;
+  outline: none;
+}
+
+input { padding-left: 45px; }
+
+input:focus, select:focus {
+  border-color: #3978B5;
+  box-shadow: 0 0 0 3px rgba(57,120,181,.15);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 0 18px;
+}
+
+.summary h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.count {
+  font-size: .84rem;
+  color: #62736C;
+}
+
+/* TARJETAS DE EQUIPOS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid #DFE8E2;
+  border-radius: 16px;
+  padding: 19px;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  box-shadow: 0 3px 14px rgba(18,48,37,.035);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.iconbox {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--site-secondary);
+  color: var(--site-on-secondary);
+  flex: none;
+}
+
+.icon-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.demand-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #C62828;
+  white-space: nowrap;
+}
+
+.demand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #E53935;
+  flex: none;
+}	
+
+.code {
+  color: #718179;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.card h3 {
+  margin: 16px 0 5px;
+  font-size: 1.08rem;
+}
+
+.lab {
+  color: #63756D;
+  font-size: .86rem;
+}
+
+.card-bottom {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 6px 9px;
+  font-size: .72rem;
+  font-weight: 700;
+  background: #EDF4EF;
+  color: #315F4B;
+}
+
+.link {
+  border: 0;
+  border-radius: 10px;
+  background: var(--site-primary);
+  color: var(--site-on-primary);
+  font: 650 .84rem var(--site-font-body);
+  padding: 10px 13px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.link:hover { filter: brightness(1.1); }
+
+.link:focus-visible {
+  outline: 3px solid #D39B39;
+  outline-offset: 3px;
+}
+
+.empty {
+  display: none;
+  padding: 38px 18px;
+  text-align: center;
+  border: 1px dashed #C9D8CF;
+  border-radius: 16px;
+  color: #61736A;
+}
+
+.footer {
+  border-top: 1px solid #DDE7E0;
+  margin-top: 34px;
+  padding-top: 18px;
+  color: #718078;
+  font-size: .8rem;
+  line-height: 1.55;
+}
+
+.notice {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  background: #EAF2ED;
+  border: 1px solid #D6E5DA;
+  border-left: 5px solid #D39B39;
+  border-radius: 12px;
+  padding: 20px 22px;
+  color: #355D48;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-top: 25px;
+}
+
+.notice--large {
+  max-width: 850px;
+}
+
+.notice strong {
+  font-weight: 800;
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width:800px) {
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width:560px) {
+  .toolbar { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .hero { padding: 65px 22px 34px; }
+  h1 { font-size: 2rem; }
+  .container { padding-top: 22px; }
+  .brand-logo { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(18,48,37,.09);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app" id="app">
+
+  <!-- MARCA DE AGUA DEL LOGO -->
+  <div class="watermark" aria-hidden="true">
+    <img src="logo-ecfn.png" alt="">
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="hero">
+	<div class="language-switch">
+  		<button id="lang-es" class="language-button active"
+   			    type="button" aria-label="Ver en español" title="Español">
+    		🇪🇨
+  		</button>
+  		<button id="lang-en" class="language-button"
+   		       	type="button" aria-label="View in English" title="English">
+    		🇬🇧
+  		</button>
+	</div>
+    <img class="brand-logo"
+         src="logo-ecfn.png"
+         alt="School of Physical Sciences and Nanotechnology">
+
+    <div class="eyebrow" data-i18n="eyebrow">Portal de consulta · Laboratorios del edificio E2E3</div>
+
+    <h1 data-i18n="title">Consulta la disponibilidad de equipos</h1>
+
+    <p data-i18n="description">
+      Busca el equipo requerido y abre su calendario
+      para revisar los horarios reservados y disponibles.
+    </p>
+
+    <div class="notice notice--large">
+	  <span aria-hidden="true">ⓘ</span>
+	  <div data-i18n="notice">
+	    <strong>IMPORTANTE:</strong>
+	    Este portal es únicamente de consulta. Para reservar un equipo,
+	    sigue el <strong>Procedimiento de Reserva</strong>.
+	    <br>
+	    Recuerda que la disponibilidad puede cambiar entre la consulta
+	    y la aprobación de tu tutor. Las solicitudes aprobadas por el tutor con mayor
+	    anticipación tendrán prioridad.
+	  </div>
+	</div>
+
+    <div class="hero-actions">
+  <a class="hero-button" href="procedimiento-reservas.pdf" target="_blank" rel="noopener noreferrer" data-i18n="procedure">
+    📄 Procedimiento de Reserva
+  </a>
+  <a class="hero-button" href="horario-clases.jpeg" target="_blank" rel="noopener noreferrer" data-i18n="schedule">
+    🗓️ Horario de Laboratorios de Docencia
+  </a>
+</div>
+    
+  </header>
+
+  <!-- CATÁLOGO -->
+  <main class="container">
+
+    <section class="toolbar" aria-label="Filtros de equipos">
+
+      <div class="search-wrap">
+        <svg width="19" height="19" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-4-4"></path>
+        </svg>
+
+        <input id="search" type="search" data-i18n-placeholder="search"
+               placeholder="Buscar por nombre o código..."
+               aria-label="Buscar equipo">
+      </div>
+
+      <select id="labFilter" aria-label="Filtrar por laboratorio">
+        <option value="">Todos los laboratorios</option>
+      </select>
+
+    </section>
+
+    <div class="demand-legend">
+      <span class="demand-legend-dot" aria-hidden="true"></span>
+      <span data-i18n="demandLegend">
+        <strong> Alta Demanda:</strong>
+        Cada persona podrá reservar este equipo por un máximo de 2 días a la semana.
+      </span>
+    </div>
+
+    <div class="summary">
+      <h2 data-i18n="equipmentTitle">Equipos disponibles para consulta </h2>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+
+    <section class="grid" id="grid"
+             aria-label="Catálogo de equipos"></section>
+
+    <div class="empty" id="empty" data-i18n="empty">
+      No encontramos equipos con esos criterios.
+      Prueba otra búsqueda o selecciona otro laboratorio.
+    </div>
+
+    <footer class="footer" data-i18n="footer">
+      Portal de consulta de equipos institucionales.
+      Si tienes dudas sobre una reserva, comunícate con el
+      responsable del laboratorio.
+    </footer>
+
+	<section class="suggestion-section">
+  <h2 data-i18n="suggestionsTitle">💡 Buzón de sugerencias</h2>
+  <p data-i18n="suggestionsDescription">
+    Tu opinión nos ayuda a mejorar. 
+    Comparte tus ideas o sugerencias para mejorar
+    los servicios y equipos de nuestros laboratorios.
+  </p>
+
+  <a
+    class="suggestion-button"
+    href="https://forms.cloud.microsoft/r/QD6Yv3qMAP?origin=lprLink"
+    target="_blank"
+    rel="noopener noreferrer" data-i18n="suggestionsButton">
+    ✉️ Enviar una sugerencia
+  </a>
+</section>
+<section class="visitor-section">
+  <p data-i18n="visits">👥 Visitas al portal</p>
+  <div id="visitor-counter">Cargando contador...</div>
+</section>
+	  
+  </main>
+</div>
+
+<script>
+// REEMPLAZA LOS EJEMPLOS POR TUS EQUIPOS REALES.
+// Pega el enlace HTML público de Outlook en calendarUrl.
+
+const equipment = [
+	{
+	  code: "EQ-001",
+	  name: "Agitador vórtex",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🌀",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/dd29f036b58d497580bea1cf075b12871857539104701396084/calendar.html"
+	},
+	{
+	  code: "EQ-002",
+	  name: "Atomic Force Microscopy (AFM)",
+	  lab: "Laboratorio La Conga",
+	  icon: "🔬",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/ce7bd81e54944399b138ec2bc87c80912129393341380972033/calendar.html"
+	},
+	{
+	  code: "EQ-003",
+	  name: "Baño de ultrasonido",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "〰️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/4aa1ce5dcd83498db6f9d07c6c8e990f15929768797434380312/calendar.html"
+	},
+	{
+	  code: "EQ-004",
+	  name: "Balanza analítica",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "⚖️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/9a6c98c5a3e14e6085a9117698ee832517634313207195250831/calendar.html"
+	},
+	{
+	  code: "EQ-005",
+	  name: "Cámara de extracción de Gases",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🧪",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/4927fb11de5641cc87058a4302eb39263174885325741574995/calendar.html"
+	},
+	{
+	  code: "EQ-006",
+	  name: "Horno de tubo (CVD)",
+	  lab: "Laboratorio de Nanofabricación",
+	  icon: "⚗️",
+	  highDemand: true,
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/c6ad40633546432d9eed8ba61e043918744499740502282306/calendar.html"
+	},
+	{
+	  code: "EQ-007",
+	  name: "Compresor de aire",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "💨",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/87488a4292af448395df97727feb94ed3905585344458579258/calendar.html"
+	},
+	{
+	  code: "EQ-008",
+	  name: "Conductímetro / pH metro",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "📟",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/5f51a7a395804bd99d395f9a2452240010522877587125685035/calendar.html"
+	},
+	{
+	  code: "EQ-009",
+	  name: "Conexión a vacío",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🌀",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/a32393fe1bcb464f840b4a2ec2bdddb16299970228023977962/calendar.html"
+	},
+	{
+	  code: "EQ-010",
+	  name: "Estufa",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🌡️",
+	  highDemand: true,
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/6a925c1b644d40d38a0e603d57ad933c2413609742462571168/calendar.html"
+	},
+	{
+	  code: "EQ-011",
+	  name: "Fotolitógrafo",
+	  lab: "Laboratorio de Nanofabricación",
+	  icon: "🔦",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/b95f7a8c46d64f4d95855c52602d1a9017685478196772130821/calendar.html"
+	},
+	{
+	  code: "EQ-012",
+	  name: "Horno de vacío",
+	  lab: "Laboratorio de AME",
+	  icon: "🔥",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/d5aec884426d412c95d37a830eb03bee15402286460817532264/calendar.html"
+	},
+	{
+	  code: "EQ-013",
+	  name: "Homogeneizador",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "⚙️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/d3328124651243208391b780f6c8623c2404231124220709925/calendar.html"
+	},
+	{
+	  code: "EQ-014",
+	  name: "Manta calefactora",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "♨️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/e4b3f6a846b3478985f5a2ab1f59f6222264915470387654338/calendar.html"
+	},
+	{
+	  code: "EQ-015",
+	  name: "Microcentrifugadora",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🧫",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/50ef1dc0e36f4548bb592b670b7dcf6816886992134213745796/calendar.html"
+	},
+	{
+	  code: "EQ-016",
+	  name: "Molino de bolas",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "⚙️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/9759f4a28a5f4488b0df871985dad7634295446252386197371/calendar.html"
+	},
+	{
+	  code: "EQ-017",
+	  name: "Mufla",
+	  lab: "Laboratorio de Nanofabricación",
+	  icon: "🔥",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/aaeec7f261984d93a879b64e3448fbb91260416234335727895/calendar.html"
+	},
+	{
+	  code: "EQ-018",
+	  name: "Placa de calentamiento y agitación",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "♨️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/8de1b9f6f6b64aa9804ae29c383236e76754874693182438437/calendar.html"
+	},
+	{
+	  code: "EQ-019",
+	  name: "Potenciostato",
+	  lab: "TEMPORALMENTE en el Laboratorio de AME",
+	  icon: "⚡",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/518c9f71a60a4aa1af1c31529e32b89c6692327944405722793/calendar.html"
+	},
+	{
+	  code: "EQ-020",
+	  name: "Prensa",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🔩",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/0a8fe6a25a084b74bdc0e102e7b2a25c10935495142863626389/calendar.html"
+	},
+	{
+	  code: "EQ-021",
+	  name: "Proyector",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "📽️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/216afe828e6346898c5f90b28a8e479d12656512117392383940/calendar.html"
+	},
+	{
+	  code: "EQ-022",
+	  name: "RAMAN",
+	  lab: "Laboratorio de AME",
+	  icon: "🌈",
+	  highDemand: true,
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/2e1643ceb2fd49eeafc16bff6781c6584280985705283013676/calendar.html"
+	},
+	{
+	  code: "EQ-023",
+	  name: "Rotavapor",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "⚗️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/c993c493de9e416299a066e584748d0a5276456846356854734/calendar.html"
+	},
+	{
+	  code: "EQ-024",
+	  name: "SEM",
+	  lab: "Laboratorio de AME",
+	  icon: "🔬",
+	  highDemand: true,
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/d7ab592a57ef485bbf52f7b238d9eb928349630016145610514/calendar.html"
+	},
+	{
+	  code: "EQ-025",
+	  name: "Sistema de reflujo",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🧪",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/24fadd2c136d471fa21e0e30b712429916949650421696679091/calendar.html"
+	},
+	{
+	  code: "EQ-026",
+	  name: "Sputtering",
+	  lab: "Laboratorio de Nanofabricación",
+	  icon: "⚡",
+	  highDemand: true,
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/20a9fb49a84a4cd49c455b92a41378249573999611642827100/calendar.html"
+	},
+	{
+	  code: "EQ-027",
+	  name: "Spin Coater",
+	  lab: "Laboratorio de AME",
+	  icon: "🌀",
+	  highDemand: true,
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/809e823e843e480aa630482e567be32a5076817823759764214/calendar.html"
+	},
+	{
+	  code: "EQ-028",
+	  name: "Tamizadora Analítica",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "▦",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/c9fc918fc8e0464a8ad6b32e3ba8e4066247876163902521702/calendar.html"
+	},
+	{
+	  code: "EQ-029",
+	  name: "UV-Vis",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "☀️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/3a086bc29215452186945d7f0072e6f78601834370757915485/calendar.html"
+	},
+	{
+	  code: "EQ-030",
+	  name: "UV-Vis Fluorómetro",
+	  lab: "Laboratorio de Nanotecnología",
+	  icon: "🌈",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/c6dc5a4f5b064a3f971037d48c1daad78251902335940852877/calendar.html"
+	},
+	{
+	  code: "EQ-031",
+	  name: "XPS",
+	  lab: "Laboratorio de AME",
+	  icon: "⚛️",
+	  calendarUrl: "https://outlook.office365.com/owa/calendar/0d607a895fb643339d7fae83d9365a9a@yachaytech.edu.ec/6b37bf82d8ad4375baca16bc01fd1e2e2892657836476054976/calendar.html"
+	}
+];
+let currentLanguage = 'es';
+
+const translations = {
+  es: {
+    eyebrow: 'Portal de consulta · Laboratorios del edificio E2E3',
+    title: 'Consulta la disponibilidad de equipos',
+    description: 'Busca el equipo requerido y abre su calendario para revisar los horarios reservados y disponibles.',
+    notice: '<strong>IMPORTANTE:</strong> Este portal es únicamente de consulta. Para reservar un equipo, sigue el <strong>Procedimiento de Reserva</strong>.<br>Recuerda que la disponibilidad puede cambiar entre la consulta y la aprobación de tu tutor. Las solicitudes aprobadas por el tutor con mayor anticipación tendrán prioridad.',
+    procedure: '📄 Procedimiento de Reserva',
+    schedule: '🗓️ Horario de Laboratorios de Docencia',
+    search: 'Buscar por nombre o código...',
+    allLabs: 'Todos los laboratorios',
+    equipmentTitle: 'Equipos disponibles para consulta',
+	demandLegend: '<strong>Punto rojo – Alta Demanda:</strong> Cada persona podrá reservar este equipo por un máximo de 2 días a la semana.',
+    empty: 'No encontramos equipos con esos criterios. Prueba otra búsqueda o selecciona otro laboratorio.',
+    footer: 'Portal de consulta de equipos institucionales. Si tienes dudas sobre una reserva, comunícate con el responsable del laboratorio.',
+    suggestionsTitle: '💡 Buzón de sugerencias',
+    suggestionsDescription: 'Tu opinión nos ayuda a mejorar. Comparte tus ideas o sugerencias para mejorar los servicios y equipos de nuestros laboratorios.',
+    suggestionsButton: '✉️ Enviar una sugerencia',
+    visits: '👥 Visitas al portal',
+    public: 'Consulta pública',
+    calendar: 'Ver calendario ↗',
+    count: (shown, total) => `${shown} de ${total} equipos`
+  },
+
+  en: {
+    eyebrow: 'Information Portal · E2E3 Building Laboratories',
+    title: 'Check Equipment Availability',
+    description: 'Find the equipment you need and open its calendar to check reserved and available time slots.',
+    notice: '<strong>IMPORTANT:</strong> This portal is for consultation purposes only. To reserve equipment, please follow the <strong>Reservation Procedure</strong>.<br>Please remember that availability may change between checking the calendar and your tutor’s approval. Requests approved by the tutor earlier will be given priority.',
+    procedure: '📄 Reservation Procedure',
+    schedule: '🗓️ Teaching Laboratories Schedule',
+    search: 'Search by name or code...',
+    allLabs: 'All laboratories',
+    equipmentTitle: 'Equipment Available for Consultation',
+	demandLegend: '<strong>High Demand:</strong> Each person may reserve this equipment for a maximum of 2 days per week.',
+    empty: 'No equipment found matching your criteria. Try another search or select a different laboratory.',
+    footer: 'Institutional Equipment Information Portal. If you have questions about a reservation, please contact the laboratory manager.',
+    suggestionsTitle: '💡 Suggestion Box',
+    suggestionsDescription: 'Your feedback helps us improve. Share your ideas or suggestions to improve our laboratory services and equipment.',
+    suggestionsButton: '✉️ Submit a suggestion',
+    visits: '👥 Portal visits',
+    public: 'Public calendar',
+    calendar: 'View calendar ↗',
+    count: (shown, total) => `${shown} of ${total} items`
+  }
+};
+
+const equipmentTranslations = {
+  es: {
+    "EQ-001": "Agitador vórtex",
+    "EQ-002": "Microscopio de fuerza atómica (AFM)",
+    "EQ-003": "Baño de ultrasonido",
+    "EQ-004": "Balanza analítica",
+    "EQ-005": "Cámara de extracción de gases",
+    "EQ-006": "Horno de tubo (CVD)",
+    "EQ-007": "Compresor de aire",
+    "EQ-008": "Conductímetro / pH metro",
+    "EQ-009": "Conexión a vacío",
+    "EQ-010": "Estufa",
+    "EQ-011": "Fotolitógrafo",
+    "EQ-012": "Horno de vacío",
+    "EQ-013": "Homogeneizador",
+    "EQ-014": "Manta calefactora",
+    "EQ-015": "Microcentrifugadora",
+    "EQ-016": "Molino de bolas",
+    "EQ-017": "Mufla",
+    "EQ-018": "Placa de calentamiento y agitación",
+    "EQ-019": "Potenciostato",
+    "EQ-020": "Prensa",
+    "EQ-021": "Proyector",
+    "EQ-022": "Espectrómetro Raman",
+    "EQ-023": "Rotavapor",
+    "EQ-024": "Microscopio electrónico de barrido (SEM)",
+    "EQ-025": "Sistema de reflujo",
+    "EQ-026": "Sistema de sputtering",
+    "EQ-027": "Spin Coater",
+    "EQ-028": "Tamizadora analítica",
+    "EQ-029": "Espectrofotómetro UV-Vis",
+    "EQ-030": "Fluorómetro UV-Vis",
+    "EQ-031": "Espectrómetro de fotoelectrones de rayos X (XPS)"
+  },
+
+  en: {
+    "EQ-001": "Vortex Mixer",
+    "EQ-002": "Atomic Force Microscope (AFM)",
+    "EQ-003": "Ultrasonic Bath",
+    "EQ-004": "Analytical Balance",
+    "EQ-005": "Fume Hood",
+    "EQ-006": "Tube Furnace (CVD)",
+    "EQ-007": "Air Compressor",
+    "EQ-008": "Conductivity / pH Meter",
+    "EQ-009": "Vacuum Connection",
+    "EQ-010": "Laboratory Oven",
+    "EQ-011": "Photolithography System",
+    "EQ-012": "Vacuum Oven",
+    "EQ-013": "Homogenizer",
+    "EQ-014": "Heating Mantle",
+    "EQ-015": "Microcentrifuge",
+    "EQ-016": "Ball Mill",
+    "EQ-017": "Muffle Furnace",
+    "EQ-018": "Hotplate Stirrer",
+    "EQ-019": "Potentiostat",
+    "EQ-020": "Press",
+    "EQ-021": "Projector",
+    "EQ-022": "Raman Spectrometer",
+    "EQ-023": "Rotary Evaporator",
+    "EQ-024": "Scanning Electron Microscope (SEM)",
+    "EQ-025": "Reflux System",
+    "EQ-026": "Sputtering System",
+    "EQ-027": "Spin Coater",
+    "EQ-028": "Analytical Sieve Shaker",
+    "EQ-029": "UV-Vis Spectrophotometer",
+    "EQ-030": "UV-Vis Fluorometer",
+    "EQ-031": "X-ray Photoelectron Spectrometer (XPS)"
+  }
+};
+
+const labTranslations = {
+  es: {
+    "Laboratorio de Nanotecnología": "Laboratorio de Nanotecnología",
+    "Laboratorio La Conga": "Laboratorio La Conga",
+    "Laboratorio de Nanofabricación": "Laboratorio de Nanofabricación",
+    "Laboratorio de AME": "Laboratorio de AME",
+    "TEMPORALMENTE en el Laboratorio de AME":
+      "TEMPORALMENTE en el Laboratorio de AME"
+  },
+
+  en: {
+    "Laboratorio de Nanotecnología": "Nanotechnology Laboratory",
+    "Laboratorio La Conga": "La Conga Laboratory",
+    "Laboratorio de Nanofabricación": "Nanofabrication Laboratory",
+    "Laboratorio de AME": "AME Laboratory",
+    "TEMPORALMENTE en el Laboratorio de AME":
+      "TEMPORARILY located in the AME Laboratory"
+  }
+};
+
+function getEquipmentName(item) {
+  return equipmentTranslations[currentLanguage][item.code] || item.name;
+}
+
+function getLabName(lab) {
+  return labTranslations[currentLanguage][lab] || lab;
+}	
+	
+function changeLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+
+  const t = translations[language];
+
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    const key = element.dataset.i18n;
+    if (key === 'notice' || key === 'demandLegend') {
+	  element.innerHTML = t[key];
+	} else {
+	  element.textContent = t[key];
+	}
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+    const key = element.dataset.i18nPlaceholder;
+    element.placeholder = t[key];
+  });
+
+  document.getElementById('lang-es').classList.toggle('active', language === 'es');
+  document.getElementById('lang-en').classList.toggle('active', language === 'en');
+
+  updateLabFilter();
+  render();
+}
+
+document.getElementById('lang-es').addEventListener('click', () => {
+  changeLanguage('es');
+});
+
+document.getElementById('lang-en').addEventListener('click', () => {
+  changeLanguage('en');
+});
+	
+	
+const grid = document.getElementById('grid');
+const search = document.getElementById('search');
+const labFilter = document.getElementById('labFilter');
+const count = document.getElementById('count');
+const empty = document.getElementById('empty');
+
+const uniqueLabs = [
+  ...new Set(equipment.map(item => item.lab))
+].sort((a,b) => a.localeCompare(b,'es'));
+
+function updateLabFilter() {
+  const selectedLab = labFilter.value;
+
+  labFilter.innerHTML = '';
+
+  const allOption = document.createElement('option');
+  allOption.value = '';
+  allOption.textContent = translations[currentLanguage].allLabs;
+  labFilter.appendChild(allOption);
+
+  uniqueLabs.forEach(lab => {
+    const option = document.createElement('option');
+    option.value = lab;
+    option.textContent = getLabName(lab);
+    labFilter.appendChild(option);
+  });
+
+  labFilter.value = selectedLab;
+}
+
+updateLabFilter();
+
+function render() {
+  const q = search.value.trim().toLocaleLowerCase(
+  	currentLanguage === 'es' ? 'es' : 'en'
+  );
+	
+  const t = translations[currentLanguage];
+  const lab = labFilter.value;
+
+  const filtered = equipment.filter(item => {
+  	const searchableText = [
+ 	   item.name,
+    	getEquipmentName(item),
+    	item.code,
+    	item.lab,
+    	getLabName(item.lab)
+  	].join(' ').toLocaleLowerCase(
+    	currentLanguage === 'es' ? 'es' : 'en'
+  	);
+
+  	return (!lab || item.lab === lab) &&
+         	searchableText.includes(q);
+  });
+
+  grid.innerHTML = '';
+
+  filtered.forEach(item => {
+   	 const card = document.createElement('article');
+    card.className = 'card';
+
+    const top = document.createElement('div');
+    top.className = 'card-top';
+
+    const iconWrapper = document.createElement('div');
+	iconWrapper.className = 'icon-wrapper';
+	
+	const icon = document.createElement('div');
+	icon.className = 'iconbox';
+	icon.setAttribute('aria-hidden','true');
+	icon.style.fontSize = '1.45rem';
+	icon.textContent = item.icon;
+	
+	iconWrapper.appendChild(icon);
+	
+	if (item.highDemand) {
+	  const demand = document.createElement('div');
+	  demand.className = 'demand-indicator';
+	
+	  const dot = document.createElement('span');
+	  dot.className = 'demand-dot';
+	
+	  const label = document.createElement('span');
+	  label.textContent = currentLanguage === 'es'
+	    ? 'Alta Demanda'
+	    : 'High Demand';
+	
+	  demand.append(dot, label);
+	  iconWrapper.appendChild(demand);
+	}
+
+    const code = document.createElement('span');
+    code.className = 'code';
+    code.textContent = item.code;
+
+    top.append(iconWrapper, code);
+
+    const title = document.createElement('h3');
+	title.textContent = getEquipmentName(item);
+
+    const subtitle = document.createElement('div');
+	subtitle.className = 'lab';
+	subtitle.textContent = getLabName(item.lab);
+
+    const bottom = document.createElement('div');
+    bottom.className = 'card-bottom';
+
+    const status = document.createElement('span');
+    status.className = 'pill';
+    status.textContent = t.public;
+
+    const link = document.createElement('a');
+    link.className = 'link';
+    link.textContent = t.calendar;
+
+    if (item.calendarUrl) {
+      link.href = item.calendarUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    } else {
+      link.href = '#';
+      link.setAttribute(
+        'aria-label',
+        `Enlace pendiente para ${item.name}`
+      );
+
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        alert(
+          'Este es un equipo de ejemplo. Para activarlo, ' +
+          'pega el enlace HTML público de su calendario ' +
+          'en la propiedad calendarUrl de este registro.'
+        );
+      });
+    }
+
+    bottom.append(status, link);
+    card.append(top, title, subtitle, bottom);
+    grid.appendChild(card);
+  });
+
+  count.textContent = t.count(filtered.length, equipment.length);
+
+  empty.style.display = filtered.length ? 'none' : 'block';
+}
+
+search.addEventListener('input', render);
+labFilter.addEventListener('change', render);
+
+render();
+</script>
+
+<script
+  data-goatcounter="https://catalogo-equipos.goatcounter.com/count"
+  async
+  src="https://gc.zgo.at/count.js">
+</script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    const counter = document.getElementById('visitor-counter');
+
+    fetch('https://catalogo-equipos.goatcounter.com/counter/TOTAL.json')
+      .then(response => {
+        if (!response.ok) throw new Error('No se pudo consultar el contador');
+        return response.json();
+      })
+      .then(data => {
+        counter.textContent = Number(data.count).toLocaleString('es-EC');
+      })
+      .catch(error => {
+        counter.textContent = 'No disponible';
+        console.error('Error al cargar visitas:', error);
+      });
+  });
+</script>
+
+</body>
+</html>
