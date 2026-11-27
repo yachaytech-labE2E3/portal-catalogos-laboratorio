@@ -13,6 +13,29 @@
       background: #f3f6fa;
       color: #24364b;
     }
+    body {
+      position: relative;
+    }
+    
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("./equipos/logo-ecfn.png");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(65vw, 600px);
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
     header {
       background: linear-gradient(120deg, #123d6b, #2465a5);
       color: white;
