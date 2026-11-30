@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Reactivos | ECFN - Yachay Tech</title>
+
+<script
+  data-goatcounter="https://yachaytech-labe2e3.goatcounter.com/count"
+  async
+  src="https://gc.zgo.at/count.js">
+</script>
+
+<style>
+:root {
+  --blue-dark: #123d6b;
+  --blue: #2465a5;
+  --blue-light: #eaf2fa;
+  --text: #243447;
+  --muted: #64748b;
+  --border: #dce5ef;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(rgba(248,250,253,.96), rgba(248,250,253,.96)),
+    url("../equipos/logo-ecfn.png") center 52% / min(75vw, 760px) no-repeat fixed;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(120deg, var(--blue-dark), var(--blue));
+  color: white;
+  padding: 35px 20px 38px;
+  text-align: center;
+  position: relative;
+}
+
+.home-button {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  color: white;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.home-button:hover {
+  background: rgba(255,255,255,.15);
+}
+
+.language-buttons {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  gap: 7px;
+}
+
+.language-buttons button {
+  border: 1px solid rgba(255,255,255,.55);
+  background: transparent;
+  color: white;
+  border-radius: 7px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.language-buttons button.active {
+  background: white;
+  color: var(--blue-dark);
+}
+
+header h1 {
+  margin: 15px 0 8px;
+  font-size: clamp(25px, 4vw, 36px);
+}
+
+header p {
+  margin: 0;
+  opacity: .9;
+  font-size: 15px;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 28px 20px 45px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.intro h2 {
+  color: var(--blue-dark);
+  margin-bottom: 8px;
+}
+
+.intro p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36,101,165,.12);
+}
+
+.results {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 17px;
+}
+
+.card {
+  background: rgba(255,255,255,.96);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+  box-shadow: 0 4px 13px rgba(15,45,75,.055);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: transform .18s, box-shadow .18s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(15,45,75,.11);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.iconbox {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  font-size: 19px;
+}
+
+.card-number {
+  color: #8191a5;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.card h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--blue-dark);
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 105px 1fr;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.detail-label {
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.detail-value {
+  overflow-wrap: anywhere;
+}
+
+.formula {
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  color: #334155;
+}
+
+.card-bottom {
+  border-top: 1px solid #edf1f5;
+  padding-top: 14px;
+  margin-top: auto;
+}
+
+.sds-link {
+  display: block;
+  text-align: center;
+  background: var(--blue-dark);
+  color: white;
+  text-decoration: none;
+  padding: 11px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.sds-link:hover {
+  background: var(--blue);
+}
+
+.no-link {
+  display: block;
+  text-align: center;
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.empty {
+  display: none;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--border);
+  background: rgba(255,255,255,.75);
+}
+
+@media (max-width: 650px) {
+  header {
+    padding: 75px 15px 28px;
+  }
+
+  .home-button {
+    top: 15px;
+    left: 12px;
+  }
+
+  .language-buttons {
+    top: 15px;
+    right: 12px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 22px 13px 35px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="home-button" href="../" id="homeButton">← Inicio</a>
+
+  <div class="language-buttons">
+    <button id="esButton" class="active" onclick="setLanguage('es')">🇪🇨 ES</button>
+    <button id="enButton" onclick="setLanguage('en')">🇬🇧 EN</button>
+  </div>
+
+  <h1 id="pageTitle">Catálogo de Reactivos</h1>
+  <p id="pageSubtitle">Escuela de Ciencias Físicas y Nanotecnología</p>
+</header>
+
+<main>
+  <section class="intro">
+    <h2 id="introTitle">Reactivos disponibles</h2>
+    <p id="introText">
+      Consulte la información de los reactivos disponibles en nuestros laboratorios
+      y acceda a sus respectivas hojas de seguridad.
+    </p>
+  </section>
+
+  <section class="filters">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Buscar por nombre, fórmula, CAS o proveedor..."
+      autocomplete="off"
+    >
+
+    <select id="supplierFilter">
+      <option value="">Todos los proveedores</option>
+    </select>
+  </section>
+
+  <p class="results" id="resultsCount"></p>
+
+  <section class="grid" id="reactivosGrid"></section>
+
+  <div class="empty" id="emptyMessage">
+    No se encontraron reactivos con los criterios de búsqueda.
+  </div>
+</main>
+
+<footer id="footerText">
+  Escuela de Ciencias Físicas y Nanotecnología · Yachay Tech
+</footer>
+
+<script>
+/*
+  DATOS DEL CATÁLOGO
+
+  Cada registro tiene:
+  nombre, formula, pureza, cas, proveedor y sds.
+
+  Aquí se incorporará la totalidad de los registros de la tabla.
+*/
+
+const reactivos = [
+  {
+    nombre: "1,3,5-Cyclohexanetricarboxylic acid",
+    formula: "C9H12O6",
+    pureza: "95%",
+    cas: "16526-68-4",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQCMltYx3SRkSZpcaWIVz0LOAShWtOZzZC6bvcgZjwSjsIE?e=g2QOVw"
+  },
+  {
+    nombre: "1,4-butanediol diacrylate",
+    formula: "C10H14O4",
+    pureza: "≥90%",
+    cas: "1070-70-8",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQBoBQq63SycRJn_v7tZNN-LAULW48foQaGIX1LcvaB9PRo?e=XFiPR9"
+  },
+  {
+    nombre: "1-Etil-2-pyrrolidinone",
+    formula: "C6H11NO",
+    pureza: "98%",
+    cas: "2687-91-4",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQCMltYx3SRkSZpcaWIVz0LOAShWtOZzZC6bvcgZjwSjsIE?e=g2QOVw"
+  },
+  {
+    nombre: "1-Etil-2-pyrrolidinone",
+    formula: "C6H11NO",
+    pureza: "≥99.0%",
+    cas: "2687-91-4",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQD1vfLn9vZWSb1wqzyjYj2VAV6glu2jvy5wN_IIoey3x-Y?e=5tm2Qi"
+  },
+  {
+    nombre: "(3-Aminopropyl)triethoxysilane",
+    formula: "C9H23NO3Si",
+    pureza: "≥98%",
+    cas: "919-30-2",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQCTB2rzVC1vSYZIBOWw7Tg5Ac-9WenZSwxjxS6zlNNQBZE?e=PeMyhY"
+  },
+  {
+    nombre: "Aldrich® Negative Photoresist Kit I",
+    formula: "---",
+    pureza: "---",
+    cas: "---",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQDLEn44qdn2R4uDC_qcpOiJATmQS0R4BC8sxGvckkh7HEo?e=RU66Hr"
+  },
+  {
+    nombre: "Negative resist remover I",
+    formula: "---",
+    pureza: "---",
+    cas: "27176-87-0",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQB-R4345RY2Spq5XiMjEmQMAZnB1Y6lvV5B4TU6ZqI71OI?e=XWwMCf"
+  },
+  {
+    nombre: "Acrylamide",
+    formula: "C3H5NO",
+    pureza: "99.9%",
+    cas: "79-06-1",
+    proveedor: "SRL (Sisco Research Laboratories)",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQBJecx9bfH-S5CTiCTOHqlDAU0bDhmjruLM8zwQ_jhh3f0?e=zUQ18e"
+  },
+  {
+    nombre: "Acrylamide",
+    formula: "C3H5NO",
+    pureza: "≥99%",
+    cas: "79-06-1",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQDz5yZ_f_4vQpf3b7P8IUW0AX-Kb1pR0ImgmpYKDEkS1eM?e=1fqIHf"
+  },
+  {
+    nombre: "Agar Mueller Hinton",
+    formula: "---",
+    pureza: "---",
+    cas: "---",
+    proveedor: "Merck",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQAn17qjuoN8TovxeADhHoLIAakeS996R8b9qwc1UhaXcEg?e=vV0GsL"
+  },
+  {
+    nombre: "Agar Mueller Hinton",
+    formula: "---",
+    pureza: "---",
+    cas: "---",
+    proveedor: "TM Media",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQDjczY1m7Z3Sb2wdI9XIy7dAY7M5-fHBCmWk-uuYgDzHhk?e=oXeten"
+  },
+  {
+    nombre: "Alginic acid sodium salt",
+    formula: "(C6H7NaO6)n",
+    pureza: "---",
+    cas: "9005-38-3",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQDjczY1m7Z3Sb2wdI9XIy7dAY7M5-fHBCmWk-uuYgDzHhk?e=oXeten"
+  },
+  {
+    nombre: "Aluminum potassium sulfate dodecahydrate",
+    formula: "KAl(SO₄)₂·12H₂O",
+    pureza: "≥98%",
+    cas: "7784-24-9",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQDFOirsN5jORoekF-WeBgiBAQ27GeDEFtuOm-AjTpwx8iE?e=ChFdQT"
+  },
+  {
+    nombre: "Aluminum sulfate octadecahydrate",
+    formula: "Al2S3O12.18H2O",
+    pureza: "≥97%",
+    cas: "7784-31-8",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQCK-48nq1ZOSYZgNuGazEfHATG9_d-ChwGiZkxE5gVjWiI?e=ksqzWC"
+  },
+  {
+    nombre: "Ammonium acetate",
+    formula: "CH3COONH4",
+    pureza: "≥98.0%",
+    cas: "631-61-8",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQCNHFOfg8UqQYaJsB5qxB-wAUy35NhYODptJwZH15SRrcQ?e=TNeV9L"
+  },
+  {
+    nombre: "Ammonium chloride",
+    formula: "NH4Cl",
+    pureza: "99.5%",
+    cas: "12125-02-9",
+    proveedor: "SRL (Sisco Research Laboratories)",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQC_y4xr268bQbWnKP6xMa4pAah_C_d9rQ5ITHQOHKqFnrI?e=FSvX2K"
+  },
+  {
+    nombre: "Ammonium chloride",
+    formula: "NH4Cl",
+    pureza: "≥99.5%",
+    cas: "12125-02-9",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQD4BaKPcdcORJjMfnibtu6qATeyk7-9IHHyO56G3izJ-R0?e=ZOeHAc"
+  },
+  {
+    nombre: "Ammonium fluoride",
+    formula: "H4FN",
+    pureza: "≥98.0%",
+    cas: "12125-01-8",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQAE3EDqpRHDSbuwwDh2N0hAAf-g6idtLdiFJWhk10-n0-s?e=PvMmzR"
+  },
+  {
+    nombre: "Ammonium iron (II) sulfate hexahydrate",
+    formula: "(NH₄)₂Fe(SO₄)₂·6H₂O",
+    pureza: "≥99%",
+    cas: "7783-85-9",
+    proveedor: "Merck KGaA",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQCMD5hTlrgZRLCar-U1-DAuAbgtmWbaQU7ner3Kr3y3T8s?e=F9mOYa"
+  },
+  {
+    nombre: "Ammonium molybdate tetrahydrate",
+    formula: "(NH4)6Mo7O24 · 4H2O",
+    pureza: "81.0-83.0%",
+    cas: "12054-85-2",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQADrVZy2RONRbbXh6ALR1YiActmHADMUcgzoOtLSoE0-cI?e=0dbtQJ"
+  },
+  {
+    nombre: "Ammonium persulfate",
+    formula: "N2H8S2O8",
+    pureza: "99,000%",
+    cas: "7727-54-0",
+    proveedor: "SRL (Sisco Research Laboratories)",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQC_y4xr268bQbWnKP6xMa4pAah_C_d9rQ5ITHQOHKqFnrI?e=FSvX2K"
+  },
+  {
+    nombre: "Ammonium phosphate dibasic",
+    formula: "H9N2PO4",
+    pureza: "≥98%",
+    cas: "7783-28-0",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQBvppBGVSBEQLCxWFS0W5YoAT2WWAlGEvqVXHGeVdZIESM?e=Aogsrb"
+  },
+  {
+    nombre: "Ammonium sulfate",
+    formula: "(NH₄)₂SO₄",
+    pureza: "99.5%",
+    cas: "---",
+    proveedor: "---",
+    sds: ""
+  },
+  {
+    nombre: "Amylamine",
+    formula: "C5H13N",
+    pureza: "99%",
+    cas: "110-58-7",
+    proveedor: "Sigma-Aldrich",
+    sds: "https://yachaytecheduec-my.sharepoint.com/:b:/g/personal/bookingnano_yachaytech_edu_ec/IQA_3bogWWX0R6eU1uyeBWtqAUrK6WJF4A66zGbbppKXG6E?e=O4DGk7"
+  }
+];
+
+/* Traducciones */
+const translations = {
+  es: {
+    title: "Catálogo de Reactivos",
+    subtitle: "Escuela de Ciencias Físicas y Nanotecnología",
+    introTitle: "Reactivos disponibles",
+    introText: "Consulte la información de los reactivos disponibles en nuestros laboratorios y acceda a sus respectivas hojas de seguridad.",
+    search: "Buscar por nombre, fórmula, CAS o proveedor...",
+    allSuppliers: "Todos los proveedores",
+    name: "Nombre",
+    formula: "Fórmula",
+    purity: "Pureza",
+    cas: "Código CAS",
+    supplier: "Proveedor",
+    sds: "Abrir hoja de seguridad ↗",
+    noSds: "Hoja de seguridad no disponible",
+    count: "Mostrando {visible} de {total} registros",
+    empty: "No se encontraron reactivos con los criterios de búsqueda.",
+    home: "← Inicio",
+    footer: "Escuela de Ciencias Físicas y Nanotecnología · Yachay Tech"
+  },
+  en: {
+    title: "Chemical Reagents Catalog",
+    subtitle: "School of Physical Sciences and Nanotechnology",
+    introTitle: "Available reagents",
+    introText: "Consult the information about reagents available in our laboratories and access their respective safety data sheets.",
+    search: "Search by name, formula, CAS or supplier...",
+    allSuppliers: "All suppliers",
+    name: "Name",
+    formula: "Formula",
+    purity: "Purity",
+    cas: "CAS Number",
+    supplier: "Supplier",
+    sds: "Open safety data sheet ↗",
+    noSds: "Safety data sheet unavailable",
+    count: "Showing {visible} of {total} records",
+    empty: "No reagents were found matching your search.",
+    home: "← Home",
+    footer: "School of Physical Sciences and Nanotechnology · Yachay Tech"
+  }
+};
+
+let currentLanguage = "es";
+
+const grid = document.getElementById("reactivosGrid");
+const searchInput = document.getElementById("searchInput");
+const supplierFilter = document.getElementById("supplierFilter");
+const resultsCount = document.getElementById("resultsCount");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function cleanValue(value) {
+  return value && String(value).trim() !== "" && String(value).trim() !== "-"
+    ? String(value).trim()
+    : "---";
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function updateSupplierFilter() {
+  const selected = supplierFilter.value;
+
+  const suppliers = [...new Set(
+    reactivos
+      .map(item => cleanValue(item.proveedor))
+      .filter(value => value !== "---")
+  )].sort((a,b) => a.localeCompare(b));
+
+  supplierFilter.innerHTML = "";
+
+  const allOption = document.createElement("option");
+  allOption.value = "";
+  allOption.textContent = translations[currentLanguage].allSuppliers;
+  supplierFilter.appendChild(allOption);
+
+  suppliers.forEach(supplier => {
+    const option = document.createElement("option");
+    option.value = supplier;
+    option.textContent = supplier;
+    supplierFilter.appendChild(option);
+  });
+
+  supplierFilter.value = suppliers.includes(selected) ? selected : "";
+}
+
+function render() {
+  const t = translations[currentLanguage];
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  const selectedSupplier = supplierFilter.value;
+
+  const filtered = reactivos.filter(item => {
+    const searchable = [
+      item.nombre,
+      item.formula,
+      item.pureza,
+      item.cas,
+      item.proveedor
+    ].join(" ").toLocaleLowerCase();
+
+    return searchable.includes(query) &&
+      (!selectedSupplier || item.proveedor === selectedSupplier);
+  });
+
+  grid.innerHTML = "";
+
+  filtered.forEach((item, index) => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const sdsButton = item.sds
+      ? `<a class="sds-link" href="${escapeHTML(item.sds)}" target="_blank" rel="noopener noreferrer">${t.sds}</a>`
+      : `<span class="no-link">${t.noSds}</span>`;
+
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="iconbox" aria-hidden="true">⚗</div>
+        <span class="card-number">#${index + 1}</span>
+      </div>
+
+      <h3>${escapeHTML(cleanValue(item.nombre))}</h3>
+
+      <div class="details">
+        <div class="detail">
+          <span class="detail-label">${t.formula}</span>
+          <span class="detail-value formula">${escapeHTML(cleanValue(item.formula))}</span>
+        </div>
+
+        <div class="detail">
+          <span class="detail-label">${t.purity}</span>
+          <span class="detail-value">${escapeHTML(cleanValue(item.pureza))}</span>
+        </div>
+
+        <div class="detail">
+          <span class="detail-label">${t.cas}</span>
+          <span class="detail-value">${escapeHTML(cleanValue(item.cas))}</span>
+        </div>
+
+        <div class="detail">
+          <span class="detail-label">${t.supplier}</span>
+          <span class="detail-value">${escapeHTML(cleanValue(item.proveedor))}</span>
+        </div>
+      </div>
+
+      <div class="card-bottom">
+        ${sdsButton}
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  resultsCount.textContent = t.count
+    .replace("{visible}", filtered.length)
+    .replace("{total}", reactivos.length);
+
+  emptyMessage.style.display = filtered.length ? "none" : "block";
+}
+
+function setLanguage(language) {
+  currentLanguage = language;
+  const t = translations[language];
+
+  document.documentElement.lang = language;
+
+  document.getElementById("pageTitle").textContent = t.title;
+  document.getElementById("pageSubtitle").textContent = t.subtitle;
+  document.getElementById("introTitle").textContent = t.introTitle;
+  document.getElementById("introText").textContent = t.introText;
+  document.getElementById("homeButton").textContent = t.home;
+  document.getElementById("footerText").textContent = t.footer;
+  searchInput.placeholder = t.search;
+  emptyMessage.textContent = t.empty;
+
+  document.getElementById("esButton").classList.toggle("active", language === "es");
+  document.getElementById("enButton").classList.toggle("active", language === "en");
+
+  updateSupplierFilter();
+  render();
+}
+
+searchInput.addEventListener("input", render);
+supplierFilter.addEventListener("change", render);
+
+updateSupplierFilter();
+render();
+</script>
+
+</body>
+</html>
