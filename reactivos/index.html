@@ -88,15 +88,24 @@ header {
   display: flex;
   align-items: center;
   gap: 20px;
+  position: relative;
+  min-height: 78px;
+  padding-left: 150px;
 }
 
 .logo {
-  width: 78px;
-  height: 78px;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 140px;
+  height: 140px;
   object-fit: contain;
   background: transparent;
-  border-radius: 12px;
-  padding: 5px;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  flex-shrink: 0;
 }
 
 h1 {
@@ -334,8 +343,8 @@ footer {
 @media(max-width: 620px) {
   .grid { grid-template-columns: 1fr; }
   .toolbar { grid-template-columns: 1fr; }
-  .header-content { align-items: flex-start; }
-  .logo { width: 58px; height: 58px; }
+  .header-content {align-items: center;min-height: 78px;padding-left: 110px;}
+  .logo {width: 100px;height: 100px;}
   .fields { gap: 12px; }
 }
 </style>
@@ -377,9 +386,9 @@ footer {
   <section class="info-banner">
     <strong id="safetyTitle">Información de seguridad</strong>
     <div id="safetyText">
-      Antes de realizar cualquier actividad experimental, los investigadores
-      deben revisar las normas generales de seguridad y utilizar los equipos
-      de protección personal correspondientes.
+      Antes de realizar cualquier actividad experimental, se debe revisar las
+      Hoja de Datos de Seguridad (SDS) y utilizar los equipos de protección
+      personal correspondientes.
     </div>
 
     <a class="safety-link" id="safetyLink"
@@ -523,7 +532,7 @@ const translations = {
     subtitle: "Inventario institucional de reactivos del Laboratorio de Nanotecnología",
     back: "← Volver al catálogo principal",
     safetyTitle: "Información de seguridad",
-    safetyText: "Antes de realizar cualquier actividad experimental, los investigadores deben revisar las normas generales de seguridad y utilizar los equipos de protección personal correspondientes.",
+    safetyText: "Antes de realizar cualquier actividad experimental, se debe revisar las Hoja de Datos de Seguridad (SDS) y utilizar los equipos de protección personal correspondientes.",
     safetyLink: "Consultar normas generales de seguridad",
     search: "Buscar en los registros...",
     all: "Todas las categorías",
@@ -543,7 +552,7 @@ const translations = {
     noProject: "No indicada",
     noResults: "No se encontraron registros que coincidan con la búsqueda.",
     noData: "---",
-    safetyButton: "Normas de seguridad",
+    safetyButton: "Hoja de Datos de Seguridad (SDS)",
     footer: "Laboratorios E2E3 · Universidad de Investigación de Tecnología Experimental Yachay"
   },
   en: {
@@ -551,7 +560,7 @@ const translations = {
     subtitle: "Institutional inventory of the Nanotechnology Laboratory",
     back: "← Back to main catalog",
     safetyTitle: "Safety information",
-    safetyText: "Before conducting any experimental activity, researchers must review the general safety rules and use the appropriate personal protective equipment.",
+    safetyText: "Before conducting any experimental activity, the Safety Data Sheet (SDS) must be reviewed and appropriate personal protective equipment must be used.",
     safetyLink: "Consult general safety rules",
     search: "Search records...",
     all: "All categories",
@@ -571,7 +580,7 @@ const translations = {
     noProject: "Not specified",
     noResults: "No records matching your search were found.",
     noData: "---",
-    safetyButton: "Safety rules",
+    safetyButton: "Safety Data Sheet (SDS)",
     footer: "E2E3 Laboratories · Yachay Experimental Technology Research University"
   }
 };
