@@ -87,18 +87,16 @@ header {
 .header-content {
   display: flex;
   align-items: center;
-  gap: 25px;
-  min-height: 150px;
+  gap: 20px;
 }
 
 .logo {
-  width: 250px;
-  height: 250px;
+  width: 78px;
+  height: 78px;
   object-fit: contain;
-  background: transparent;
-  border-radius: 0;
-  padding: 0;
-  flex-shrink: 0;
+  background: white;
+  border-radius: 12px;
+  padding: 5px;
 }
 
 h1 {
@@ -336,8 +334,8 @@ footer {
 @media(max-width: 620px) {
   .grid { grid-template-columns: 1fr; }
   .toolbar { grid-template-columns: 1fr; }
-  .header-content {align-items: center;min-height: 110px;gap: 15px;}
-  .logo {width: 210px;height: 210px;}
+  .header-content { align-items: flex-start; }
+  .logo { width: 58px; height: 58px; }
   .fields { gap: 12px; }
 }
 </style>
