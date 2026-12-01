@@ -11,23 +11,33 @@
 
 <style>
 :root {
-  --blue-dark: #123d6b;
+  --site-primary: #174A7E;
+  --site-on-primary: #FFFFFF;
+  --site-secondary: #E1EBF5;
+  --site-on-secondary: #174A7E;
+  --site-background: #F4F7FA;
+  --site-on-background: #172B3A;
+  --site-font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+  --site-font-heading: Inter, ui-sans-serif, system-ui, sans-serif;
+
+  /* Variables complementarias del catálogo */
+  --blue-dark: #174A7E;
   --blue: #2465a5;
-  --blue-light: #eaf2fa;
-  --text: #243447;
+  --blue-light: #E1EBF5;
+  --text: #172B3A;
   --muted: #718096;
   --border: #dce5ee;
   --yellow: #f4c542;
-  --bg: #f4f7fb;
+  --bg: #F4F7FA;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  font-family: var(--site-font-body);
+  background: var(--site-background);
+  color: var(--site-on-background);
 }
 
 /* MARCA DE AGUA */
@@ -159,8 +169,8 @@ body {
   border-radius: 7px;
   background: rgba(255,255,255,.12);
   color: white;
-  font-size: 1.05rem;
-  padding: 6px 9px;
+  font-size: 1.15rem;
+  padding: 5px 8px;
   cursor: pointer;
   line-height: 1;
 }
@@ -189,8 +199,7 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 4vw, 2.3rem);
-  line-height: 1.08;
+  font: 750 2.3rem/1.08 var(--site-font-heading);
   max-width: 700px;
   margin: 13px 0 12px;
   letter-spacing: -.045em;
@@ -198,7 +207,7 @@ body {
 
 .hero p {
   margin: 0;
-  max-width: 660px;
+  max-width: 100%;
   color: rgba(255,255,255,.83);
   line-height: 1.6;
 }
