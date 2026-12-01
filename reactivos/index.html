@@ -30,99 +30,135 @@ body {
   background: var(--bg);
 }
 
-header {
-  background: linear-gradient(120deg, var(--blue-dark), var(--blue));
-  color: white;
-  padding: 25px 20px 30px;
-  position: relative;
+/* MARCA DE AGUA */
+.watermark {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
   overflow: hidden;
+  pointer-events: none;
+  opacity: .055;
+  z-index: 0;
 }
 
-.header-inner {
-  max-width: 1250px;
-  margin: auto;
+.watermark img {
+  display: block;
+  width: min(980px, 92vw);
+  height: auto;
+}
+
+/* ENCABEZADO */
+.hero, main, footer {
   position: relative;
   z-index: 1;
 }
 
-.top-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 25px;
+.hero {
+  background: #174A7E;
+  color: white;
+  padding: clamp(28px, 6vw, 64px) max(22px, calc((100vw - 1120px)/2));
   position: relative;
-  z-index: 10;
+  overflow: hidden;
 }
 
-.back-link {
+/* BOTÓN PÁGINA PRINCIPAL */
+.back-home-button {
+  position: absolute;
+  top: 16px;
+  left: max(22px, calc((100vw - 1120px)/2));
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 8px;
+  background: rgba(255,255,255,.12);
   color: white;
   text-decoration: none;
-  border: 1px solid #ffffff70;
-  padding: 9px 14px;
-  border-radius: 8px;
-  font-size: 14px;
+  font-size: .88rem;
+  font-weight: 650;
 }
 
-.back-link:hover { background: #ffffff20; }
-
-.languages {
-  display: flex;
-  gap: 8px;
+.back-home-button:hover {
+  background: rgba(255,255,255,.28);
 }
 
-.languages button {
-  background: #ffffff20;
-  border: 1px solid #ffffff60;
-  color: white;
-  border-radius: 7px;
-  padding: 7px 10px;
-  cursor: pointer;
-}
-
-.languages button.active {
-  background: white;
-  color: var(--blue-dark);
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  position: relative;
-  min-height: 78px;
-  padding-left: 290px;
-}
-
-.logo {
+/* SELECTOR DE IDIOMA */
+.language-switch {
   position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 280px;
-  height: 280px;
-  object-fit: contain;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  flex-shrink: 0;
-  pointer-events: none;
-  z-index: 0;
+  top: 16px;
+  right: max(22px, calc((100vw - 1120px)/2));
+  z-index: 5;
+  display: flex;
+  gap: 6px;
 }
 
-h1 {
-  margin: 0 0 8px;
-  font-size: clamp(25px, 4vw, 36px);
+.language-button {
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 7px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  font-size: 1.05rem;
+  padding: 6px 9px;
+  cursor: pointer;
+  line-height: 1;
 }
 
-header p {
+.language-button:hover,
+.language-button.active {
+  background: rgba(255,255,255,.3);
+  border-color: white;
+}
+
+/* LOGO SUPERIOR */
+.brand-logo {
+  display: block;
+  width: min(430px, 100%);
+  height: auto;
+  margin: 0 0 24px;
+}
+
+/* TÍTULOS */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  font-size: .72rem;
+  font-weight: 750;
+  opacity: .78;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.3rem);
+  line-height: 1.08;
+  max-width: 700px;
+  margin: 13px 0 12px;
+  letter-spacing: -.045em;
+}
+
+.hero p {
   margin: 0;
-  opacity: .9;
-  line-height: 1.5;
+  max-width: 660px;
+  color: rgba(255,255,255,.83);
+  line-height: 1.6;
 }
 
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 620px) {
+  .hero {
+    padding: 65px 22px 34px;
+  }
+
+  .brand-logo {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
+        
 main {
   max-width: 1250px;
   margin: 28px auto;
@@ -356,35 +392,59 @@ footer {
 
 <body>
 
-<header>
-  <div class="header-inner">
+<!-- MARCA DE AGUA -->
+<div class="watermark" aria-hidden="true">
+  <img src="logo-ecfn.png" alt="">
+</div>
 
-    <div class="top-actions">
-      <a class="back-link" href="../index.html" id="backLink">
-        ← Volver al catálogo principal
-      </a>
+<!-- ENCABEZADO -->
+<header class="hero">
 
-      <div class="languages">
-        <button class="active" id="esButton" onclick="setLanguage('es')">🇪🇨 ES</button>
-        <button id="enButton" onclick="setLanguage('en')">🇬🇧 EN</button>
-      </div>
-    </div>
+  <a
+    class="back-home-button"
+    href="../index.html"
+    id="backLink">
+    ← Volver al catálogo principal
+  </a>
 
-    <div class="header-content">
-      <img class="logo" src="logo-ecfn.png" alt="Logo institucional"
-           onerror="this.style.display='none'">
+  <div class="language-switch">
 
-      <div>
-        <h1 id="pageTitle">Catálogo de Reactivos</h1>
-        <p id="subtitle">
-          Inventario institucional de reactivos del Laboratorio de Nanotecnología
-        </p>
-      </div>
-    </div>
+    <button
+      id="esButton"
+      class="language-button active"
+      type="button"
+      onclick="setLanguage('es')"
+      aria-label="Ver en español">
+      🇪🇨 ES
+    </button>
+
+    <button
+      id="enButton"
+      class="language-button"
+      type="button"
+      onclick="setLanguage('en')"
+      aria-label="View in English">
+      🇬🇧 EN
+    </button>
 
   </div>
-</header>
 
+  <img
+    class="brand-logo"
+    src="logo-ecfn.png"
+    alt="Logo institucional">
+
+  <div class="eyebrow">
+    Portal de consulta · Laboratorios del edificio E2E3
+  </div>
+
+  <h1 id="pageTitle">Catálogo de Reactivos</h1>
+
+  <p id="subtitle">
+    Inventario institucional de reactivos del Laboratorio de Nanotecnología
+  </p>
+
+</header>
 <main>
 
   <section class="info-banner">
