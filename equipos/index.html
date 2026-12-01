@@ -100,7 +100,21 @@ body {
   border-color: white;
 }
 
+/* BANDERAS DEL SELECTOR DE IDIOMA */
+.language-flag {
+  width: 23px;
+  height: 16px;
+  object-fit: cover;
+  vertical-align: middle;
+  border-radius: 2px;
+  margin-right: 4px;
+}
+	
 .language-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   border: 1px solid rgba(255,255,255,.65);
   border-radius: 7px;
   background: rgba(255,255,255,.12);
@@ -565,15 +579,24 @@ input:focus, select:focus {
 	
 	</nav>
 	<div class="language-switch">
-  		<button id="lang-es" class="language-button active"
-   			    type="button" aria-label="Ver en español" title="Español">
-    		🇪🇨 ES
-  		</button>
-  		<button id="lang-en" class="language-button"
-   		       	type="button" aria-label="View in English" title="English">
-    		🇬🇧 EN
-  		</button>
-	</div>
+
+      <button id="lang-es" class="language-button active"
+              type="button" aria-label="Ver en español" title="Español">
+        <img class="language-flag"
+             src="https://flagcdn.com/w40/ec.png"
+             alt="Ecuador">
+        ES
+      </button>
+    
+      <button id="lang-en" class="language-button"
+              type="button" aria-label="View in English" title="English">
+        <img class="language-flag"
+             src="https://flagcdn.com/w40/gb.png"
+             alt="United Kingdom">
+        EN
+      </button>
+
+    </div>
     <img class="brand-logo"
          src="logo-ecfn.png"
          alt="School of Physical Sciences and Nanotechnology">
