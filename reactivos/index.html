@@ -131,27 +131,37 @@ body {
   background: rgba(255,255,255,.25);
 }
 
-/* BOTÓN PÁGINA PRINCIPAL */
-.back-home-button {
+/* NAVEGACIÓN ENTRE CATÁLOGOS */
+.catalog-navigation {
   position: absolute;
   top: 16px;
   left: max(22px, calc((100vw - 1120px)/2));
   z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalog-nav-button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 13px;
+  justify-content: center;
+  padding: 9px 14px;
   border: 1px solid rgba(255,255,255,.65);
   border-radius: 8px;
   background: rgba(255,255,255,.12);
   color: white;
   text-decoration: none;
-  font-size: .88rem;
-  font-weight: 650;
+  font-size: .82rem;
+  font-weight: 750;
+  transition: background .2s ease;
 }
 
-.back-home-button:hover {
-  background: rgba(255,255,255,.28);
+.catalog-nav-button:hover,
+.catalog-nav-button.active {
+  background: white;
+  color: #174A7E;
+  border-color: white;
 }
 
 /* SELECTOR DE IDIOMA */
@@ -447,12 +457,21 @@ footer {
 <!-- ENCABEZADO -->
 <header class="hero">
 
-  <a
-    class="back-home-button"
-    href="../index.html"
-    id="backLink">
-    ← Volver al catálogo principal
-  </a>
+  <nav class="catalog-navigation" aria-label="Catálogos">
+
+    <a href="../equipos/index.html" class="catalog-nav-button">
+      EQUIPOS
+    </a>
+
+    <a href="../reactivos/index.html" class="catalog-nav-button active">
+      REACTIVOS
+    </a>
+
+    <a href="../materiales/index.html" class="catalog-nav-button">
+      MATERIALES
+    </a>
+
+  </nav>
 
   <div class="language-switch">
 
