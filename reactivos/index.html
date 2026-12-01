@@ -491,12 +491,7 @@ footer {
 
   <div class="notice notice--large">
     <span aria-hidden="true">ⓘ</span>
-    <div id="importantText">
-      <strong>IMPORTANTE:</strong>
-      Este portal es únicamente de consulta. Para solicitar algún reactivo,
-      sigue el <strong>Procedimiento de Reserva</strong>.
-      <br>
-    </div>
+    <div id="importantText"></div>
   </div>
 
   <div class="hero-actions">
@@ -662,7 +657,9 @@ const translations = {
     noResults: "No se encontraron registros que coincidan con la búsqueda.",
     noData: "---",
     safetyButton: "Hoja de Datos de Seguridad (SDS)",
-    footer: "Laboratorios E2E3 · Universidad de Investigación de Tecnología Experimental Yachay"
+    footer: "Laboratorios E2E3 · Universidad de Investigación de Tecnología Experimental Yachay",
+    important: "Este portal es únicamente de consulta. Para solicitar algún reactivo, sigue el Procedimiento de Reserva.",
+    procedure: "📄 Procedimiento de Reserva",
   },
   en: {
     title: "Reagents Catalog",
@@ -699,6 +696,9 @@ function setLanguage(language) {
 
   document.getElementById("pageTitle").textContent = t.title;
   document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("importantText").innerHTML =
+    `<strong>${language === "es" ? "IMPORTANTE:" : "IMPORTANT:"}</strong> ${t.important}`;
+  document.getElementById("procedureButton").textContent = t.procedure;
   document.getElementById("backLink").textContent = t.back;
   document.getElementById("searchInput").placeholder = t.search;
   document.getElementById("emptyMessage").textContent = t.noResults;
@@ -854,7 +854,7 @@ function renderRecords() {
    INICIO
    ===================================================== */
 
-renderRecords();
+setLanguage("es");
 </script>
 
 </body>
