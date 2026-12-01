@@ -771,7 +771,7 @@ function renderRecords() {
       record.project && String(record.project).trim()
     );
 
-    const safetyUrl = SAFETY_GUIDE_URL || record.safetyUrl;
+    const safetyUrl = record.safetyUrl;
 
     card.innerHTML = `
       <div class="card-top">
