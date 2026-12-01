@@ -62,6 +62,65 @@ body {
   overflow: hidden;
 }
 
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  right: -90px;
+  top: -180px;
+  pointer-events: none;
+}
+
+/* CUADRO IMPORTANTE */
+.notice {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  background: #EAF2ED;
+  border: 1px solid #D6E5DA;
+  border-left: 5px solid #D39B39;
+  border-radius: 12px;
+  padding: 20px 22px;
+  color: #355D48;
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-top: 25px;
+}
+
+.notice strong {
+  font-weight: 800;
+}
+
+/* BOTÓN PROCEDIMIENTO */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 10px;
+  color: white;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 650;
+  background: rgba(255,255,255,.12);
+  transition: background .2s ease;
+}
+
+.hero-button:hover {
+  background: rgba(255,255,255,.25);
+}
+
 /* BOTÓN PÁGINA PRINCIPAL */
 .back-home-button {
   position: absolute;
@@ -164,30 +223,6 @@ main {
   margin: 28px auto;
   padding: 0 18px;
 }
-
-.info-banner {
-  background: white;
-  border: 1px solid var(--border);
-  border-left: 5px solid var(--blue);
-  border-radius: 10px;
-  padding: 16px 18px;
-  margin-bottom: 20px;
-  line-height: 1.55;
-}
-
-.info-banner strong { color: var(--blue-dark); }
-
-.safety-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 10px;
-  color: var(--blue);
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.safety-link:hover { text-decoration: underline; }
 
 .toolbar {
   display: grid;
@@ -383,6 +418,9 @@ footer {
 @media(max-width: 620px) {
   .grid { grid-template-columns: 1fr; }
   .toolbar { grid-template-columns: 1fr; }
+  .hero { padding: 65px 22px 34px;}
+  .brand-logo {width: 100%;}
+  .hero h1 { font-size: 2rem;}
   .header-content {align-items: center;min-height: 78px;padding-left: 180px;}
   .logo {width: 170px;height: 170px;}
   .fields { gap: 12px; }
@@ -413,8 +451,7 @@ footer {
       id="esButton"
       class="language-button active"
       type="button"
-      onclick="setLanguage('es')"
-      aria-label="Ver en español">
+      onclick="setLanguage('es')">
       🇪🇨 ES
     </button>
 
@@ -422,8 +459,7 @@ footer {
       id="enButton"
       class="language-button"
       type="button"
-      onclick="setLanguage('en')"
-      aria-label="View in English">
+      onclick="setLanguage('en')">
       🇬🇧 EN
     </button>
 
@@ -444,23 +480,32 @@ footer {
     Inventario institucional de reactivos del Laboratorio de Nanotecnología
   </p>
 
+  <div class="notice notice--large">
+    <span aria-hidden="true">ⓘ</span>
+    <div id="importantText">
+      <strong>IMPORTANTE:</strong>
+      Este portal es únicamente de consulta. Para reservar un equipo,
+      sigue el <strong>Procedimiento de Reserva</strong>.
+      <br>
+      Recuerda que la disponibilidad puede cambiar entre la consulta
+      y la aprobación de tu tutor. Las solicitudes aprobadas por el tutor
+      con mayor anticipación tendrán prioridad.
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a
+      class="hero-button"
+      href="../procedimiento-reservas.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      id="procedureButton">
+      📄 Procedimiento de Reserva
+    </a>
+  </div>
+
 </header>
 <main>
-
-  <section class="info-banner">
-    <strong id="safetyTitle">Información de seguridad</strong>
-    <div id="safetyText">
-      Antes de realizar cualquier actividad experimental, se debe revisar las
-      Hoja de Datos de Seguridad (SDS) y utilizar los equipos de protección
-      personal correspondientes.
-    </div>
-
-    <a class="safety-link" id="safetyLink"
-       href="#" target="_blank" rel="noopener noreferrer">
-      <span>📄</span>
-      <span id="safetyLinkText">Consultar normas generales de seguridad</span>
-    </a>
-  </section>
 
   <section class="toolbar">
     <input type="search" id="searchInput"
@@ -509,9 +554,6 @@ footer {
 /* =====================================================
    CONFIGURACIÓN
    ===================================================== */
-
-// Sustituir por el enlace institucional de normas generales.
-const SAFETY_GUIDE_URL = "";
 
 // Registros genéricos de demostración.
 // No contienen nombres, fórmulas, CAS ni proveedores.
@@ -595,9 +637,6 @@ const translations = {
     title: "Catálogo de Reactivos",
     subtitle: "Inventario institucional de reactivos del Laboratorio de Nanotecnología",
     back: "← Volver al catálogo principal",
-    safetyTitle: "Información de seguridad",
-    safetyText: "Antes de realizar cualquier actividad experimental, se debe revisar las Hoja de Datos de Seguridad (SDS) y utilizar los equipos de protección personal correspondientes.",
-    safetyLink: "Consultar normas generales de seguridad",
     search: "Buscar en los registros...",
     all: "Todas las categorías",
     acid: "Ácidos",
@@ -623,9 +662,6 @@ const translations = {
     title: "Reagents Catalog",
     subtitle: "Institutional inventory of the Nanotechnology Laboratory",
     back: "← Back to main catalog",
-    safetyTitle: "Safety information",
-    safetyText: "Before conducting any experimental activity, the Safety Data Sheet (SDS) must be reviewed and appropriate personal protective equipment must be used.",
-    safetyLink: "Consult general safety rules",
     search: "Search records...",
     all: "All categories",
     acid: "Acids",
@@ -658,9 +694,6 @@ function setLanguage(language) {
   document.getElementById("pageTitle").textContent = t.title;
   document.getElementById("subtitle").textContent = t.subtitle;
   document.getElementById("backLink").textContent = t.back;
-  document.getElementById("safetyTitle").textContent = t.safetyTitle;
-  document.getElementById("safetyText").textContent = t.safetyText;
-  document.getElementById("safetyLinkText").textContent = t.safetyLink;
   document.getElementById("searchInput").placeholder = t.search;
   document.getElementById("emptyMessage").textContent = t.noResults;
   document.getElementById("footerText").textContent = t.footer;
@@ -810,20 +843,6 @@ function renderRecords() {
     filtered.length ? "none" : "block";
 }
 
-/* =====================================================
-   ENLACE GENERAL DE SEGURIDAD
-   ===================================================== */
-
-const safetyLink = document.getElementById("safetyLink");
-
-if (SAFETY_GUIDE_URL) {
-  safetyLink.href = SAFETY_GUIDE_URL;
-} else {
-  safetyLink.addEventListener("click", event => {
-    event.preventDefault();
-    alert("Configura primero el enlace institucional de normas de seguridad.");
-  });
-}
 
 /* =====================================================
    INICIO
