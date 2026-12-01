@@ -466,11 +466,16 @@ input:focus, select:focus {
   font-size: 1rem;
   line-height: 1.65;
   margin-top: 25px;
+  width: 100%;
+  max-width: 850px;
+  min-width: 0;
+}
+	
+.notice > div {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
-.notice--large {
-  max-width: 850px;
-}
 
 .notice strong {
   font-weight: 800;
