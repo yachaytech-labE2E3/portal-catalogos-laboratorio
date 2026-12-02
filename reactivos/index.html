@@ -565,7 +565,7 @@ footer {
     src="logo-ecfn.png"
     alt="Logo institucional">
 
-  <div class="eyebrow">
+  <div class="eyebrow" id="eyebrowText">
     Portal de consulta · Laboratorios del edificio E2E3
   </div>
 
@@ -583,7 +583,7 @@ footer {
   <div class="hero-actions">
     <a
       class="hero-button"
-      href="procedimiento-reservas.pdf"
+      href="../reactivos/procedimiento-reservas.pdf"
       target="_blank"
       rel="noopener noreferrer"
       id="procedureButton">
@@ -972,6 +972,7 @@ let currentLanguage = "es";
 
 const translations = {
   es: {
+    eyebrow: "Portal de consulta · Laboratorios del edificio E2E3",
     title: "Catálogo de Reactivos",
     subtitle: "Inventario de reactivos del Laboratorio de Nanotecnología",
     back: "← Volver al catálogo principal",
@@ -1021,7 +1022,10 @@ const translations = {
     noResults: "No records matching your search were found.",
     noData: "---",
     safetyButton: "Safety Data Sheet (SDS)",
-    footer: "E2E3 Laboratories · Yachay Experimental Technology Research University"
+    footer: "E2E3 Laboratories · Yachay Experimental Technology Research University",
+    eyebrow: "Consultation Portal · E2E3 Building Laboratories",
+    important: "This portal is for consultation purposes only. To request a reagent, please follow the Reservation Procedure.",
+    procedure: "📄 Reservation Procedure",
   }
 };
 
@@ -1030,7 +1034,7 @@ function setLanguage(language) {
   const t = translations[language];
 
   document.documentElement.lang = language;
-
+  document.getElementById("eyebrowText").textContent = t.eyebrow;
   document.getElementById("pageTitle").textContent = t.title;
   document.getElementById("subtitle").textContent = t.subtitle;
   document.getElementById("importantText").innerHTML =
