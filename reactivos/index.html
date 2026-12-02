@@ -518,15 +518,21 @@ footer {
 
   <nav class="catalog-navigation" aria-label="Catálogos">
 
-    <a href="../equipos/index.html" class="catalog-nav-button">
+    <a href="../equipos/index.html"
+       class="catalog-nav-button"
+       data-nav="equipment">
       EQUIPOS
     </a>
 
-    <a href="../reactivos/index.html" class="catalog-nav-button active">
+    <a href="../reactivos/index.html"
+       class="catalog-nav-button active"
+       data-nav="reagents">
       REACTIVOS
     </a>
 
-    <a href="../materiales/index.html" class="catalog-nav-button">
+    <a href="../materiales/index.html"
+       class="catalog-nav-button"
+       data-nav="materials">
       MATERIALES
     </a>
 
@@ -972,6 +978,9 @@ let currentLanguage = "es";
 
 const translations = {
   es: {
+    navEquipment: "EQUIPOS",
+    navReagents: "REACTIVOS",
+    navMaterials: "MATERIALES",
     eyebrow: "Portal de consulta · Laboratorios del edificio E2E3",
     title: "Catálogo de Reactivos",
     subtitle: "Inventario de reactivos del Laboratorio de Nanotecnología",
@@ -1000,6 +1009,9 @@ const translations = {
     procedure: "📄 Procedimiento de Reserva",
   },
   en: {
+    navEquipment: "EQUIPMENT",
+    navReagents: "REAGENTS",
+    navMaterials: "MATERIALS",
     title: "Reagents Catalog",
     subtitle: "Reagent inventory of the Nanotechnology Laboratory",
     back: "← Back to main catalog",
@@ -1040,6 +1052,9 @@ function setLanguage(language) {
   document.getElementById("importantText").innerHTML =
     `<strong>${language === "es" ? "IMPORTANTE:" : "IMPORTANT:"}</strong> ${t.important}`;
   document.getElementById("procedureButton").textContent = t.procedure;
+  document.querySelector('[data-nav="equipment"]').textContent = t.navEquipment;
+  document.querySelector('[data-nav="reagents"]').textContent = t.navReagents;
+  document.querySelector('[data-nav="materials"]').textContent = t.navMaterials;
   document.getElementById("searchInput").placeholder = t.search;
   document.getElementById("emptyMessage").textContent = t.noResults;
   document.getElementById("footerText").textContent = t.footer;
