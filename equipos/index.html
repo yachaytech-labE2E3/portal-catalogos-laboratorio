@@ -519,15 +519,32 @@ input:focus, select:focus {
 @media (max-width:560px) {
   .toolbar { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr; }
-  .hero { padding: 85px 22px 34px; }
+
+  /* Más espacio en la parte superior del encabezado */
+  .hero {
+    padding: 125px 22px 34px;
+  }
+
   h1 { font-size: 2rem; }
+
   .container { padding-top: 22px; }
+
   .brand-logo { width: 100%; }
 
-  .catalog-navigation {
-    top: 16px;
-    left: 22px;
+  /* Botones de idioma */
+  .language-switch {
+    top: 14px;
     right: 22px;
+  }
+
+  /* Pestañas de navegación */
+  .catalog-navigation {
+    top: 58px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 6px;
   }
 
