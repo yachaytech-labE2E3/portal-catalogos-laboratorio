@@ -581,17 +581,20 @@ input:focus, select:focus {
 	<nav class="catalog-navigation" aria-label="Catálogos">
 
 	  <a href="../equipos/index.html"
-	     class="catalog-nav-button active">
+	     class="catalog-nav-button active"
+		  data-i18n="navEquipment">
 	    EQUIPOS
 	  </a>
 	
 	  <a href="../reactivos/index.html"
-	     class="catalog-nav-button">
+	     class="catalog-nav-button"
+		 data-i18n="navReagents">
 	    REACTIVOS
 	  </a>
 	
 	  <a href="../materiales/index.html"
-	     class="catalog-nav-button">
+	     class="catalog-nav-button"
+    	 data-i18n="navMaterials">
 	    MATERIALES
 	  </a>
 	
@@ -960,6 +963,9 @@ let currentLanguage = 'es';
 
 const translations = {
   es: {
+	navEquipment: 'EQUIPOS',
+    navReagents: 'REACTIVOS',
+    navMaterials: 'MATERIALES',
     eyebrow: 'Portal de consulta · Laboratorios del edificio E2E3',
     title: 'Consulta la disponibilidad de equipos',
     description: 'Busca el equipo requerido y abre su calendario para revisar los horarios reservados y disponibles.',
@@ -982,6 +988,9 @@ const translations = {
   },
 
   en: {
+	navEquipment: 'EQUIPMENT',
+    navReagents: 'REAGENTS',
+    navMaterials: 'MATERIALS',
     eyebrow: 'Information Portal · E2E3 Building Laboratories',
     title: 'Check Equipment Availability',
     description: 'Find the equipment you need and open its calendar to check reserved and available time slots.',
