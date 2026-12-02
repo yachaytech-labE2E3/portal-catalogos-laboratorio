@@ -6,8 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catálogo de Reactivos | Laboratorios E2E3</title>
 
-<script data-goatcounter="https://yachaytech-labe2e3.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script
+  data-goatcounter="https://yachaytech-labe2e3.goatcounter.com/count"
+  data-goatcounter-settings='{"path":"/reactivos"}'
+  async
+  src="//gc.zgo.at/count.js">
+</script>
 
 <style>
 :root {
@@ -1312,11 +1316,17 @@ function renderRecords() {
 setLanguage("es");
 </script>
 
-<!-- CONSULTAR CONTADOR DE VISITAS -->
+<!-- CONTADOR EXCLUSIVO DE REACTIVOS -->
 <script>
 const visitorCounter = document.getElementById("visitor-counter");
 
-fetch("https://yachaytech-labe2e3.goatcounter.com/counter/TOTAL.json")
+const reactivosPath = "/reactivos";
+
+fetch(
+  "https://yachaytech-labe2e3.goatcounter.com/counter/"
+  + encodeURIComponent(reactivosPath)
+  + ".json"
+)
   .then(response => {
     if (!response.ok) {
       throw new Error("No se pudo consultar el contador");
@@ -1324,8 +1334,7 @@ fetch("https://yachaytech-labe2e3.goatcounter.com/counter/TOTAL.json")
     return response.json();
   })
   .then(data => {
-    visitorCounter.textContent =
-      Number(data.count).toLocaleString("es-EC");
+    visitorCounter.textContent = data.count || "0";
   })
   .catch(error => {
     visitorCounter.textContent = "No disponible";
