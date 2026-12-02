@@ -234,7 +234,7 @@ body {
 /* ADAPTACIÓN A CELULARES */
 @media (max-width: 620px) {
   .hero {
-    padding: 65px 22px 34px;
+    padding: 125px 22px 34px;
   }
 
   .brand-logo {
@@ -444,14 +444,63 @@ footer {
 }
 
 @media(max-width: 620px) {
-  .grid { grid-template-columns: 1fr; }
-  .toolbar { grid-template-columns: 1fr; }
-  .hero { padding: 65px 22px 34px;}
-  .brand-logo {width: 100%;}
-  .hero h1 { font-size: 2rem;}
-  .header-content {align-items: center;min-height: 78px;padding-left: 180px;}
-  .logo {width: 170px;height: 170px;}
-  .fields { gap: 12px; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  /* Espacio superior para los controles */
+  .hero {
+    padding: 125px 22px 34px;
+  }
+
+  .brand-logo {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  /* Botones de idioma: primera fila */
+  .language-switch {
+    top: 14px;
+    right: 22px;
+  }
+
+  /* Pestañas de navegación: segunda fila */
+  .catalog-navigation {
+    top: 58px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .catalog-nav-button {
+    padding: 8px 10px;
+    font-size: .75rem;
+  }
+
+  .header-content {
+    align-items: center;
+    min-height: 78px;
+    padding-left: 180px;
+  }
+
+  .logo {
+    width: 170px;
+    height: 170px;
+  }
+
+  .fields {
+    gap: 12px;
+  }
 }
 </style>
 </head>
