@@ -131,6 +131,59 @@ body {
   background: rgba(255,255,255,.25);
 }
 
+/* BUZÓN DE SUGERENCIAS */
+.suggestion-section {
+  text-align: center;
+  padding: 35px 20px;
+  margin: 35px auto;
+  background: var(--site-secondary);
+  border-radius: 14px;
+}
+
+.suggestion-section h2 {
+  color: var(--site-on-secondary);
+  margin: 0 0 10px;
+}
+
+.suggestion-section p {
+  color: var(--site-on-secondary);
+  margin: 0 0 18px;
+}
+
+.suggestion-button {
+  display: inline-block;
+  padding: 12px 22px;
+  background: var(--site-primary);
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 600;
+}
+
+.suggestion-button:hover {
+  opacity: .88;
+}
+
+/* CONTADOR DE VISITAS */
+.visitor-section {
+  text-align: center;
+  padding: 20px;
+  margin: 20px auto;
+  color: var(--site-on-background);
+  font-size: .9rem;
+}
+
+.visitor-section p {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+#visitor-counter {
+  display: flex;
+  justify-content: center;
+  font-weight: 700;
+}
+
 /* NAVEGACIÓN ENTRE CATÁLOGOS */
 .catalog-navigation {
   position: absolute;
@@ -631,7 +684,40 @@ footer {
   <div class="empty" id="emptyMessage">
     No se encontraron registros que coincidan con la búsqueda.
   </div>
+  
+  <!-- BUZÓN DE SUGERENCIAS -->
+  <section class="suggestion-section">
 
+    <h2 id="suggestionsTitle">
+      💡 Buzón de sugerencias
+    </h2>
+
+    <p id="suggestionsDescription">
+      Tu opinión nos ayuda a mejorar.
+      Comparte tus ideas o sugerencias para mejorar
+      los servicios y reactivos de nuestros laboratorios.
+    </p>
+
+    <a
+      class="suggestion-button"
+      href="https://forms.cloud.microsoft/r/QD6Yv3qMAP?origin=lprLink"
+      target="_blank"
+      rel="noopener noreferrer"
+      id="suggestionsButton">
+      ✉️ Enviar una sugerencia
+    </a>
+
+  </section>
+
+  <!-- CONTADOR DE VISITAS -->
+  <section class="visitor-section">
+
+    <p id="visitsText">👥 Visitas al portal</p>
+
+    <div id="visitor-counter">Cargando contador...</div>
+
+  </section>
+        
 </main>
 
 <footer>
@@ -1007,6 +1093,11 @@ const translations = {
     footer: "Laboratorios E2E3 · Universidad de Investigación de Tecnología Experimental Yachay",
     important: "Este portal es únicamente de consulta. Para solicitar algún reactivo, sigue el Procedimiento de Reserva.",
     procedure: "📄 Procedimiento de Reserva",
+    suggestionsTitle: "💡 Buzón de sugerencias",
+    suggestionsDescription: "Tu opinión nos ayuda a mejorar. Comparte tus ideas o sugerencias para mejorar los servicios y reactivos de nuestros laboratorios.",
+    suggestionsButton: "✉️ Enviar una sugerencia",
+    visits: "👥 Visitas al portal",
+    loadingVisits: "Cargando contador...",
   },
   en: {
     navEquipment: "EQUIPMENT",
@@ -1038,6 +1129,11 @@ const translations = {
     eyebrow: "Consultation Portal · E2E3 Building Laboratories",
     important: "This portal is for consultation purposes only. To request a reagent, please follow the Reservation Procedure.",
     procedure: "📄 Reservation Procedure",
+    suggestionsTitle: "💡 Suggestion Box",
+    suggestionsDescription: "Your feedback helps us improve. Share your ideas or suggestions to improve our laboratory services and reagents.",
+    suggestionsButton: "✉️ Submit a suggestion",
+    visits: "👥 Portal visits",
+    loadingVisits: "Loading counter...",
   }
 };
 
@@ -1058,6 +1154,10 @@ function setLanguage(language) {
   document.getElementById("searchInput").placeholder = t.search;
   document.getElementById("emptyMessage").textContent = t.noResults;
   document.getElementById("footerText").textContent = t.footer;
+  document.getElementById("suggestionsTitle").textContent = t.suggestionsTitle;
+  document.getElementById("suggestionsDescription").textContent = t.suggestionsDescription;
+  document.getElementById("suggestionsButton").textContent = t.suggestionsButton;
+  document.getElementById("visitsText").textContent = t.visits;
 
   document.getElementById("esButton").classList.toggle("active", language === "es");
   document.getElementById("enButton").classList.toggle("active", language === "en");
@@ -1210,6 +1310,27 @@ function renderRecords() {
    ===================================================== */
 
 setLanguage("es");
+</script>
+
+<!-- CONSULTAR CONTADOR DE VISITAS -->
+<script>
+const visitorCounter = document.getElementById("visitor-counter");
+
+fetch("https://yachaytech-labe2e3.goatcounter.com/counter/TOTAL.json")
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("No se pudo consultar el contador");
+    }
+    return response.json();
+  })
+  .then(data => {
+    visitorCounter.textContent =
+      Number(data.count).toLocaleString("es-EC");
+  })
+  .catch(error => {
+    visitorCounter.textContent = "No disponible";
+    console.error("Error al cargar visitas:", error);
+  });
 </script>
 
 </body>
