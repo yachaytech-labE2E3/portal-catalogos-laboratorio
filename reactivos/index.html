@@ -1318,29 +1318,62 @@ setLanguage("es");
 
 <!-- CONTADOR EXCLUSIVO DE REACTIVOS -->
 <script>
-const visitorCounter = document.getElementById("visitor-counter");
+(function loadReactivosCounter() {
 
-const reactivosPath = "/reactivos";
+  const visitorCounter = document.getElementById("visitor-counter");
+  let attempts = 0;
 
-fetch(
-  "https://yachaytech-labe2e3.goatcounter.com/counter/"
-  + encodeURIComponent(reactivosPath)
-  + ".json"
-)
-  .then(response => {
-    if (!response.ok) {
-      throw new Error("No se pudo consultar el contador");
+  const checkGoatCounter = setInterval(async () => {
+
+    attempts++;
+
+    // Esperar a que GoatCounter termine de cargar
+    if (
+      !window.goatcounter ||
+      typeof window.goatcounter.get_data !== "function"
+    ) {
+      if (attempts >= 50) {
+        clearInterval(checkGoatCounter);
+        visitorCounter.textContent = "No disponible";
+      }
+      return;
     }
-    return response.json();
-  })
-  .then(data => {
-    visitorCounter.textContent = data.count || "0";
-  })
-  .catch(error => {
-    visitorCounter.textContent = "No disponible";
-    console.error("Error al cargar visitas:", error);
-  });
-</script>
 
+    clearInterval(checkGoatCounter);
+
+    try {
+
+      // Obtener exactamente la ruta registrada por GoatCounter
+      const path = window.goatcounter.get_data()["p"];
+
+      const response = await fetch(
+        "https://yachaytech-labe2e3.goatcounter.com/counter/"
+        + encodeURIComponent(path)
+        + ".json"
+      );
+
+      if (!response.ok) {
+        throw new Error("Error HTTP: " + response.status);
+      }
+
+      const data = await response.json();
+
+      visitorCounter.textContent = data.count || "0";
+
+    } catch (error) {
+
+      visitorCounter.textContent = "No disponible";
+
+      console.error(
+        "Error al consultar visitas de Reactivos:",
+        error
+      );
+
+    }
+
+  }, 100);
+
+})();
+</script>
 </body>
 </html>
