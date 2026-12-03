@@ -1303,22 +1303,33 @@ render();
         async src="//gc.zgo.at/count.js"></script>
 
 <script>
-  window.addEventListener('DOMContentLoaded', function () {
-    const counter = document.getElementById('visitor-counter');
+window.addEventListener('DOMContentLoaded', function () {
 
-    fetch('https://yachaytech-labe2e3.goatcounter.com/counter/TOTAL.json')
-      .then(response => {
-        if (!response.ok) throw new Error('No se pudo consultar el contador');
-        return response.json();
-      })
-      .then(data => {
-        counter.textContent = Number(data.count).toLocaleString('es-EC');
-      })
-      .catch(error => {
-        counter.textContent = 'No disponible';
-        console.error('Error al cargar visitas:', error);
-      });
-  });
+  const counter = document.getElementById('visitor-counter');
+
+  const equiposPath =
+    '/portal-catalogos-laboratorio/equipos/index.html';
+
+  fetch(
+    'https://yachaytech-labe2e3.goatcounter.com/counter/'
+    + encodeURIComponent(equiposPath)
+    + '.json'
+  )
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('No se pudo consultar el contador');
+      }
+      return response.json();
+    })
+    .then(data => {
+      counter.textContent = data.count || '0';
+    })
+    .catch(error => {
+      counter.textContent = 'No disponible';
+      console.error('Error al cargar visitas de Equipos:', error);
+    });
+
+});
 </script>
 
 </body>
