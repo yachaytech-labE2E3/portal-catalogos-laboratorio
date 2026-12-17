@@ -311,7 +311,7 @@ main {
 
 .toolbar {
   display: grid;
-  grid-template-columns: minmax(200px, 1fr) 230px;
+  grid-template-columns: 1fr;
   gap: 12px;
   margin-bottom: 18px;
 }
@@ -661,26 +661,10 @@ footer {
     <input type="search" id="searchInput"
       placeholder="Buscar en los registros..."
       oninput="renderRecords()">
-
-    <select id="categoryFilter" onchange="renderRecords()">
-      <option value="all">Todas las categorías</option>
-      <option value="acid">Ácidos</option>
-      <option value="base">Bases</option>
-      <option value="salt">Sales</option>
-      <option value="oxide">Óxidos</option>
-      <option value="other">Otros</option>
-    </select>
   </section>
 
   <section class="stats">
     <div class="counter" id="recordCounter">Registros: 0</div>
-
-    <div class="legend">
-      <span><i class="dot dot-yellow"></i>Autorización especial</span>
-      <span><i class="dot dot-blue"></i>Ácidos</span>
-      <span><i class="dot dot-green"></i>Sales</span>
-      <span><i class="dot dot-purple"></i>Óxidos</span>
-    </div>
   </section>
 
   <section class="grid" id="recordsGrid"></section>
@@ -1166,20 +1150,6 @@ function setLanguage(language) {
   document.getElementById("esButton").classList.toggle("active", language === "es");
   document.getElementById("enButton").classList.toggle("active", language === "en");
 
-  const filter = document.getElementById("categoryFilter");
-  const previousValue = filter.value;
-
-  filter.innerHTML = `
-    <option value="all">${t.all}</option>
-    <option value="acid">${t.acid}</option>
-    <option value="base">${t.base}</option>
-    <option value="salt">${t.salt}</option>
-    <option value="oxide">${t.oxide}</option>
-    <option value="other">${t.other}</option>
-  `;
-
-  filter.value = previousValue;
-
   renderRecords();
 }
 
@@ -1207,7 +1177,6 @@ function renderRecords() {
   const grid = document.getElementById("recordsGrid");
   const search = document.getElementById("searchInput").value
     .toLowerCase().trim();
-  const category = document.getElementById("categoryFilter").value;
   const t = translations[currentLanguage];
 
   const filtered = records.filter(record => {
@@ -1220,8 +1189,7 @@ function renderRecords() {
       record.project
     ].join(" ").toLowerCase();
 
-    return searchable.includes(search) &&
-      (category === "all" || record.category === category);
+    return searchable.includes(search);
   });
 
   grid.innerHTML = "";
@@ -1229,8 +1197,6 @@ function renderRecords() {
   filtered.forEach(record => {
     const card = document.createElement("article");
     card.className = "card";
-
-    const categoryLabel = t[record.category] || t.other;
 
     const hasProject = Boolean(
       record.project && String(record.project).trim()
@@ -1241,9 +1207,6 @@ function renderRecords() {
     card.innerHTML = `
       <div class="card-top">
         <div class="record-title">${safeText(record.name)}</div>
-        <span class="category ${escapeHTML(record.category || "other")}">
-          ${categoryLabel}
-        </span>
       </div>
 
       <div class="fields">
